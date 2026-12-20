@@ -1,0 +1,19 @@
+Position: Senior Python & Cloud Backend Engineer
+Company: CloudScale Financial
+Location: Remote / Hybrid
+
+About the Role:
+We are seeking an experienced Senior Software Engineer to design, build, and maintain mission-critical cloud backend systems. You will lead technical architectural decisions and scale our high-throughput transactional platform.
+
+Requirements & Qualifications:
+• 5+ years of production experience with Python (FastAPI, Django, or Flask).
+• Deep hands-on expertise with AWS cloud infrastructure (ECS, EKS, Lambda, S3, RDS) and Infrastructure-as-Code using Terraform.
+• Strong experience with Docker containerization, Kubernetes orchestration, and Helm charts.
+• Advanced knowledge of relational and NoSQL databases: PostgreSQL, MySQL, Redis.
+• Proven track record designing RESTful APIs, GraphQL, and event-driven microservices.
+• Experience with CI/CD automation pipelines (GitHub Actions or GitLab CI) and automated testing with Pytest.
+• Excellent communication, system design, and mentoring capabilities.
+
+Bonus Qualifications:
+• Experience with Kafka or message brokers.
+• Familiarity with financial regulations, SOC-2, and OAuth2 security patterns.

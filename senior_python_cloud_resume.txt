@@ -1,0 +1,38 @@
+Alex Rivera
+Senior Software Engineer | Cloud Architect
+San Francisco, CA | (415) 555-0199 | alex.rivera@email.com
+linkedin.com/in/alex-rivera-tech | github.com/alexrivera-dev
+
+PROFESSIONAL SUMMARY
+Senior Full-Stack and Cloud Engineer with over 7 years of hands-on experience designing high-throughput distributed systems, microservices architectures, and cloud solutions. Spearheaded migrations saving $420k annually and improved system latency by 45%. Proficient in Python, FastAPI, Docker, Kubernetes, AWS, and PostgreSQL.
+
+WORK EXPERIENCE
+Senior Backend Engineer | Apex Cloud Systems
+Jan 2021 - Present | San Francisco, CA
+• Architected and deployed scalable RESTful and GraphQL microservices using Python, FastAPI, and PostgreSQL, serving 2.5M daily active users.
+• Spearheaded containerized deployment workflows using Docker, Kubernetes, and Helm on AWS (EKS, Lambda, S3, RDS), reducing deployment rollbacks by 65%.
+• Optimized database indexing and Redis cache invalidation strategies, cutting average query latency from 320ms to 48ms (an 85% improvement).
+• Built automated CI/CD deployment pipelines using GitHub Actions, decreasing build times from 35 minutes to under 8 minutes.
+• Mentored 6 junior and mid-level engineers, leading weekly code reviews and system design workshops.
+
+Software Engineer | FinTech Innovations Inc.
+Jun 2018 - Dec 2020 | Austin, TX
+• Engineered secure financial transaction processing pipelines handling $14M+ daily volume using Python, Django, and MySQL.
+• Integrated Stripe, Plaid, and OAuth2 authentication protocols, ensuring SOC-2 and PCI-DSS regulatory compliance.
+• Automated test suites using Pytest with 92% code coverage, catching over 180 critical regression defects pre-release.
+• Collaborated closely with product managers and UX designers within Agile/Scrum 2-week sprint cycles.
+
+TECHNICAL SKILLS
+• Programming Languages: Python, JavaScript, TypeScript, SQL, Bash
+• Frameworks & Libraries: FastAPI, Django, Flask, Node.js, React, Next.js, Pytest
+• Cloud & DevOps: AWS (EC2, S3, Lambda, EKS), Docker, Kubernetes, Terraform, CI/CD, GitHub Actions, Linux, Nginx
+• Databases: PostgreSQL, Redis, MySQL, MongoDB, Elasticsearch
+• Architecture & Practices: Microservices, System Design, REST API, GraphQL, TDD, Agile, Scrum
+
+EDUCATION
+Bachelor of Science in Computer Science
+University of California, Berkeley | 2014 - 2018
+
+CERTIFICATIONS
+• AWS Certified Solutions Architect – Associate (2022)
+• Certified Kubernetes Administrator (CKA) (2023)

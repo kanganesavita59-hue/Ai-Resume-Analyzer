@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResuMate AI — Intelligent Resume Analyzer & ATS Optimizer</title>
+    <meta name="description"
+        content="State-of-the-art AI Resume Analyzer in Python. Scan resume against real-world ATS filters, parse technical skills, analyze job description match, and enhance bullet points.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <!-- TOP NAVIGATION BAR -->
+        <header class="navbar">
+            <div class="nav-brand">
+                <div class="brand-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>ResuMate <span class="badge-ai">AI</span></h1>
+                    <span class="brand-tagline">ATS Intelligence & Resume Optimizer</span>
+                </div>
+            </div>
+
+            <div class="nav-actions">
+                <span class="engine-status">
+                    <span class="status-dot"></span> Python NLP Engine Active
+                </span>
+                <button id="themeToggle" class="btn-icon" title="Toggle Theme" aria-label="Toggle theme">
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- MAIN CONTAINER -->
+        <main class="main-content">
+            <!-- HERO & ONE-CLICK TEST PRESETS -->
+            <section class="hero-section">
+                <div class="hero-headline">
+                    <h2>AI-Powered Resume Analysis & Job Fit Optimizer</h2>
+                    <p>Detect missing ATS keywords, audit resume formatting, parse 450+ technical competencies, and
+                        calculate real-time job description alignment.</p>
+                </div>
+
+                <div class="sample-pills-bar">
+                    <span class="pills-label">Quick 1-Click Demos:</span>
+                    <button class="pill-btn" onclick="loadSample('senior_python_dev', 'senior_python_cloud')">
+                        🚀 Alex Rivera (Senior Cloud Dev • 90%)
+                    </button>
+                    <button class="pill-btn" onclick="loadSample('ai_ml_engineer', 'ai_ml_specialist')">
+                        🧠 Priya Sharma (AI/ML Engineer • 92%)
+                    </button>
+                    <button class="pill-btn pill-btn-warning"
+                        onclick="loadSample('junior_web_dev', 'fullstack_developer')">
+                        ⚠️ Jordan Lee (Junior Dev • 55% Gap)
+                    </button>
+                </div>
+            </section>
+
+            <!-- INPUT WORKBENCH SECTION -->
+            <section class="workbench-grid">
+                <!-- RESUME INPUT CARD -->
+                <div class="card workbench-card">
+                    <div class="card-header">
+                        <div class="header-title">
+                            <span class="step-num">1</span>
+                            <div>
+                                <h3>Candidate Resume</h3>
+                                <p>Upload document or paste text directly</p>
+                            </div>
+                        </div>
+                        <div class="mode-switch">
+                            <button id="modeUploadBtn" class="mode-tab active" onclick="switchResumeMode('upload')">File
+                                Upload</button>
+                            <button id="modeTextBtn" class="mode-tab" onclick="switchResumeMode('text')">Paste
+                                Text</button>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <!-- UPLOAD ZONE -->
+                        <div id="uploadZone" class="upload-dropzone">
+                            <input type="file" id="resumeFileInput" accept=".pdf,.docx,.txt" class="file-input-hidden">
+                            <div class="dropzone-content">
+                                <div class="dropzone-icon">
+                                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.8">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                        <polyline points="17 8 12 3 7 8"></polyline>
+                                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                                    </svg>
+                                </div>
+                                <h4>Drag & Drop your resume here</h4>
+                                <p class="dropzone-hint">Supports <strong>PDF (.pdf)</strong>, <strong>Word
+                                        (.docx)</strong>, or <strong>Plain Text (.txt)</strong></p>
+                                <button type="button" class="btn-secondary"
+                                    onclick="document.getElementById('resumeFileInput').click()">Browse File</button>
+                            </div>
+
+                            <!-- FILE SELECTED PREVIEW -->
+                            <div id="fileSelectedBox" class="file-selected-box hidden">
+                                <div class="file-meta">
+                                    <div class="file-icon-badge">📄</div>
+                                    <div>
+                                        <p id="selectedFileName" class="file-name">Resume.pdf</p>
+                                        <span id="selectedFileSize" class="file-size">145 KB</span>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn-clear-file" onclick="clearSelectedFile()"
+                                    title="Remove file">✕</button>
+                            </div>
+                        </div>
+
+                        <!-- PASTE TEXT ZONE -->
+                        <div id="textZone" class="text-input-zone hidden">
+                            <textarea id="resumeTextArea"
+                                placeholder="Paste full resume text here (including contact info, experience, skills, education)..."
+                                rows="11"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- JOB DESCRIPTION CARD -->
+                <div class="card workbench-card">
+                    <div class="card-header">
+                        <div class="header-title">
+                            <span class="step-num">2</span>
+                            <div>
+                                <h3>Target Job Description <span class="optional-tag">Recommended</span></h3>
+                                <p>Match your resume against requirements</p>
+                            </div>
+                        </div>
+                        <div class="preset-dropdown-wrap">
+                            <select id="jobPresetSelect" onchange="onJobPresetSelected()">
+                                <option value="">Choose Pre-loaded Role...</option>
+                                <option value="senior_python_cloud">Senior Python & Cloud Engineer</option>
+                                <option value="ai_ml_specialist">Lead AI / ML Engineer</option>
+                                <option value="fullstack_developer">Full-Stack Web Developer</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <textarea id="jobDescriptionArea"
+                            placeholder="Paste target Job Description requirements, qualifications, and responsibilities here to generate a detailed Match Score and Skills Gap Analysis..."
+                            rows="12"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ACTION CTA BUTTON -->
+            <div class="action-cta-bar">
+                <button id="analyzeBtn" class="btn-primary" onclick="runAnalysis()">
+                    <span class="btn-content">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                        </svg>
+                        <span>Analyze Resume & Run ATS Audit</span>
+                    </span>
+                    <span class="btn-loader hidden">
+                        <span class="spinner"></span> Analyzing with Python NLP...
+                    </span>
+                </button>
+                <button type="button" class="btn-subtle" onclick="resetAll()">Reset</button>
+            </div>
+
+            <!-- RESULTS SECTION -->
+            <section id="resultsSection" class="results-section hidden">
+                <!-- EXECUTIVE SCORECARD BANNER -->
+                <div class="card scorecard-banner">
+                    <!-- RADIAL SCORE GAUGE -->
+                    <div class="score-radial-col">
+                        <div class="gauge-container">
+                            <svg class="radial-svg" viewBox="0 0 120 120">
+                                <circle class="gauge-bg" cx="60" cy="60" r="50"></circle>
+                                <circle id="gaugeProgress" class="gauge-bar" cx="60" cy="60" r="50"></circle>
+                            </svg>
+                            <div class="gauge-text">
+                                <span id="atsTotalScore" class="score-number">--</span>
+                                <span class="score-denom">/ 100</span>
+                            </div>
+                        </div>
+                        <div class="score-tier">
+                            <span id="atsGradeBadge" class="grade-badge grade-a">Grade --</span>
+                            <span id="atsStatusPill" class="status-pill status-success">Status</span>
+                        </div>
+                    </div>
+
+                    <!-- CANDIDATE PROFILE -->
+                    <div class="candidate-info-col">
+                        <div class="profile-header">
+                            <h3 id="candidateName">Candidate Name</h3>
+                            <span id="experienceTierBadge" class="tier-badge">Mid-Senior Level (5+ yrs)</span>
+                        </div>
+                        <div class="contact-details-grid">
+                            <div class="contact-item">
+                                <span class="contact-label">Email:</span>
+                                <span id="candidateEmail" class="contact-val">email@example.com</span>
+                            </div>
+                            <div class="contact-item">
+                                <span class="contact-label">Phone:</span>
+                                <span id="candidatePhone" class="contact-val">+1 (555) 000-0000</span>
+                            </div>
+                            <div class="contact-item">
+                                <span class="contact-label">LinkedIn:</span>
+                                <span id="candidateLinkedIn" class="contact-val">linkedin.com/in/...</span>
+                            </div>
+                            <div class="contact-item">
+                                <span class="contact-label">GitHub:</span>
+                                <span id="candidateGitHub" class="contact-val">github.com/...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4 PILLARS BREAKDOWN -->
+                    <div class="pillars-col">
+                        <h4 class="pillars-title">Core ATS Pillars</h4>
+                        <div class="pillar-row">
+                            <div class="pillar-label">
+                                <span>Structure & Formatting</span>
+                                <span id="p1Val">25/25</span>
+                            </div>
+                            <div class="progress-track">
+                                <div id="p1Bar" class="progress-fill" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <div class="pillar-row">
+                            <div class="pillar-label">
+                                <span>Skills Density</span>
+                                <span id="p2Val">25/25</span>
+                            </div>
+                            <div class="progress-track">
+                                <div id="p2Bar" class="progress-fill" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <div class="pillar-row">
+                            <div class="pillar-label">
+                                <span>Content Impact & Verbs</span>
+                                <span id="p3Val">20/25</span>
+                            </div>
+                            <div class="progress-track">
+                                <div id="p3Bar" class="progress-fill" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <div class="pillar-row">
+                            <div class="pillar-label">
+                                <span>Job Description Fit</span>
+                                <span id="p4Val">20/25</span>
+                            </div>
+                            <div class="progress-track">
+                                <div id="p4Bar" class="progress-fill" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DETAILED TABS -->
+                <div class="results-tabs-wrapper">
+                    <div class="results-tab-nav">
+                        <button class="tab-nav-btn active" onclick="switchResultTab('overview')">
+                            📊 Executive Overview
+                        </button>
+                        <button class="tab-nav-btn" onclick="switchResultTab('jobmatch')">
+                            🎯 Job Match & Gap (<span id="tabMissingCount">0</span>)
+                        </button>
+                        <button class="tab-nav-btn" onclick="switchResultTab('skills')">
+                            🛠️ Skills Breakdown (<span id="tabSkillsCount">0</span>)
+                        </button>
+                        <button class="tab-nav-btn" onclick="switchResultTab('audit')">
+                            🔍 ATS Quality Audit
+                        </button>
+                        <button class="tab-nav-btn" onclick="switchResultTab('enhancer')">
+                            💡 Bullet Enhancer
+                        </button>
+                    </div>
+
+                    <!-- TAB 1: OVERVIEW -->
+                    <div id="tabContent-overview" class="tab-panel active">
+                        <div class="overview-grid">
+                            <!-- CRITICAL RECOMMENDATIONS -->
+                            <div class="card subcard">
+                                <div class="subcard-header">
+                                    <div class="icon-indicator icon-danger">⚠️</div>
+                                    <h4>Actionable Improvements</h4>
+                                </div>
+                                <div id="criticalFixesList" class="recs-list">
+                                    <!-- Dynamic -->
+                                </div>
+                            </div>
+
+                            <!-- KEY STRENGTHS -->
+                            <div class="card subcard">
+                                <div class="subcard-header">
+                                    <div class="icon-indicator icon-success">✅</div>
+                                    <h4>Identified Resume Strengths</h4>
+                                </div>
+                                <div id="strengthsList" class="recs-list">
+                                    <!-- Dynamic -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- QUICK METRIC STAT CARDS -->
+                        <div class="metrics-stat-grid">
+                            <div class="stat-box">
+                                <span class="stat-label">Word Count</span>
+                                <h3 id="statWordCount">318</h3>
+                                <span id="statWordStatus" class="stat-sub">Optimal (350-950)</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-label">Power Action Verbs</span>
+                                <h3 id="statPowerVerbs">7</h3>
+                                <span class="stat-sub">High-impact leadership</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-label">Quantified Results</span>
+                                <h3 id="statQuantified">10</h3>
+                                <span class="stat-sub">Data-backed achievements</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-label">Est. Reading Time</span>
+                                <h3 id="statReadingTime">1.6 min</h3>
+                                <span class="stat-sub">Recruiter scan time</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: JOB MATCH & GAP -->
+                    <div id="tabContent-jobmatch" class="tab-panel">
+                        <div id="noJdNotice" class="notice-box hidden">
+                            <p>💡 No Job Description was provided. Provide a target JD in step 2 to unlock granular
+                                match percentages, TF-IDF cosine similarity, and missing keywords gap analysis.</p>
+                        </div>
+
+                        <div id="jdActiveContent">
+                            <div class="jd-metrics-row">
+                                <div class="jd-metric-card">
+                                    <span>Overall Match</span>
+                                    <h2 id="jdOverallScore">0%</h2>
+                                </div>
+                                <div class="jd-metric-card">
+                                    <span>Skills Coverage</span>
+                                    <h2 id="jdSkillsScore">0%</h2>
+                                </div>
+                                <div class="jd-metric-card">
+                                    <span>Semantic Similarity (TF-IDF)</span>
+                                    <h2 id="jdSemanticScore">0%</h2>
+                                </div>
+                            </div>
+
+                            <div class="gap-analysis-cols">
+                                <!-- MISSING SKILLS -->
+                                <div class="card subcard">
+                                    <div class="subcard-header header-warning">
+                                        <h4>🚨 Missing Target Keywords (<span id="missingSkillsCount">0</span>)</h4>
+                                        <span class="sub-hint">Add these to bypass ATS filters</span>
+                                    </div>
+                                    <div id="missingSkillsPills" class="tags-cloud">
+                                        <!-- Dynamic tags -->
+                                    </div>
+                                </div>
+
+                                <!-- MATCHED SKILLS -->
+                                <div class="card subcard">
+                                    <div class="subcard-header header-success">
+                                        <h4>✨ Matched Keywords (<span id="matchedSkillsCount">0</span>)</h4>
+                                        <span class="sub-hint">Confirmed in your resume</span>
+                                    </div>
+                                    <div id="matchedSkillsPills" class="tags-cloud">
+                                        <!-- Dynamic tags -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: SKILLS BREAKDOWN -->
+                    <div id="tabContent-skills" class="tab-panel">
+                        <div class="skills-intro">
+                            <h3>Detected Proficiencies by Domain</h3>
+                            <p>Our NLP model scanned against 450+ technical competencies and industry frameworks.</p>
+                        </div>
+                        <div id="skillsCategoryGrid" class="skills-category-grid">
+                            <!-- Dynamic Skill Categories -->
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: ATS QUALITY AUDIT -->
+                    <div id="tabContent-audit" class="tab-panel">
+                        <div class="audit-grid">
+                            <!-- SECTIONS CHECKLIST -->
+                            <div class="card subcard">
+                                <h4>Standard ATS Sections Checklist</h4>
+                                <div id="sectionsChecklist" class="checklist-container">
+                                    <!-- Dynamic -->
+                                </div>
+                            </div>
+
+                            <!-- VERBS AUDIT -->
+                            <div class="card subcard">
+                                <h4>Action Verbs & Vocabulary Impact</h4>
+                                <div class="verbs-audit-box">
+                                    <div class="verb-subgroup">
+                                        <span class="subgroup-title text-success">High-Impact Power Verbs Found:</span>
+                                        <div id="strongVerbsCloud" class="tags-cloud"></div>
+                                    </div>
+                                    <div class="verb-subgroup">
+                                        <span class="subgroup-title text-danger">Weak / Passive Words to Replace:</span>
+                                        <div id="weakVerbsCloud" class="tags-cloud"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- QUANTIFIED METRICS -->
+                            <div class="card subcard">
+                                <h4>Quantified Metrics Found</h4>
+                                <p class="sub-hint">Recruiters favor measurable outcomes ($, %, scale)</p>
+                                <div id="metricsList" class="tags-cloud"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 5: BULLET ENHANCER -->
+                    <div id="tabContent-enhancer" class="tab-panel">
+                        <div class="enhancer-container">
+                            <div class="enhancer-header">
+                                <h3>Google X-Y-Z Bullet Point Optimizer</h3>
+                                <p>Transform weak, passive job bullets into high-impact, data-driven achievements:
+                                    <em>"Accomplished [X] as measured by [Y], by doing [Z]"</em>.</p>
+                            </div>
+
+                            <div class="enhancer-form">
+                                <label for="rawBulletInput">Enter any weak bullet point to improve:</label>
+                                <div class="enhancer-input-wrap">
+                                    <input type="text" id="rawBulletInput"
+                                        placeholder="e.g., Worked on backend APIs and helped fix bugs in database..."
+                                        value="Worked on backend APIs and helped fix bugs in database">
+                                    <button class="btn-primary" onclick="runBulletEnhancement()">Optimize
+                                        Bullet</button>
+                                </div>
+                            </div>
+
+                            <div id="enhancerResults" class="enhancer-output-card hidden">
+                                <h4>AI-Generated High-Impact Variations:</h4>
+                                <div id="enhancedBulletsList" class="bullets-options-list">
+                                    <!-- Dynamic bullets -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRINT / EXPORT BUTTON BAR -->
+                <div class="export-bar">
+                    <button class="btn-secondary" onclick="window.print()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                            <rect x="6" y="14" width="12" height="8"></rect>
+                        </svg>
+                        Print / Export Full Report
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+            <p>ResuMate AI • Powered by Python & NumPy NLP Engine • 100% Client-Side Privacy Friendly</p>
+        </footer>
+    </div>
+
+    <!-- MAIN JAVASCRIPT -->
+    <script src="/static/js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,31 @@
+Jordan Lee
+Aspiring Web Developer
+Denver, CO | jordan.lee.code@email.com
+
+PROFILE
+Recent graduate looking for a software engineering job. I have worked on web applications and helped teams build websites. Fast learner interested in full-stack development.
+
+EXPERIENCE
+Junior Intern | TechSpark Solutions
+2023 - 2024 | Denver, CO
+• Worked on the frontend website using React and HTML/CSS.
+• Helped fix bugs in the JavaScript code and assisted senior developers.
+• Participated in daily standups and did tasks assigned by team lead.
+• Was responsible for updating documentation and testing web pages.
+
+Student Assistant | University IT Desk
+2022 - 2023 | Denver, CO
+• Helped students with computer issues and setup software.
+• Handled ticket queues and answered support emails.
+
+PROJECTS
+E-Commerce Storefront
+• Built an online shop with React and Node.js.
+• Stored products in MongoDB database.
+• Created basic shopping cart feature.
+
+SKILLS
+HTML, CSS, JavaScript, React, Node.js, Git, MongoDB
+
+EDUCATION
+B.S. in Information Systems | University of Colorado (2020 - 2024)

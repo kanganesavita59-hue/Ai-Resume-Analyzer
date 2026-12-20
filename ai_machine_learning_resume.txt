@@ -1,0 +1,35 @@
+Priya Sharma
+AI / Machine Learning Engineer
+Seattle, WA | (206) 555-0142 | priya.sharma.ai@email.com
+linkedin.com/in/priya-sharma-ml | github.com/priyasharma-ai
+
+PROFESSIONAL SUMMARY
+Passionate Machine Learning Engineer with 4+ years of expertise in NLP, Generative AI, LLMs, and Computer Vision. Engineered high-scale RAG pipelines, fine-tuned transformer architectures, and deployed inference engines serving 150 requests/sec with 99.9% uptime.
+
+WORK EXPERIENCE
+Machine Learning Engineer | Cognitive AI Labs
+Mar 2022 - Present | Seattle, WA
+• Spearheaded the engineering of an enterprise RAG (Retrieval-Augmented Generation) assistant using LangChain, OpenAI API, and Pinecone vector database.
+• Fine-tuned BERT and LLaMA models with PyTorch and Hugging Face Transformers, improving domain-specific classification accuracy from 78% to 94.2%.
+• Built distributed feature pipelines using Apache Spark, Python, and Pandas, processing 12TB+ of unstructured customer documents weekly.
+• Deployed low-latency model inference endpoints on AWS SageMaker and Docker, cutting p99 inference time by 42%.
+
+Data Scientist | DataPulse Analytics
+Aug 2020 - Feb 2022 | Boston, MA
+• Developed predictive churn models using Scikit-learn, XGBoost, and LightGBM, saving $380,000 in retained enterprise subscriptions.
+• Designed interactive analytical dashboards with Streamlit and Plotly for executive leadership.
+• Automated ETL pipelines using Apache Airflow and PostgreSQL, eliminating 14 hours of manual recurring reporting.
+
+TECHNICAL SKILLS
+• Core Languages: Python, SQL, R, C++
+• AI / ML: PyTorch, TensorFlow, Hugging Face, Scikit-learn, OpenCV, Spacy, NLTK, LangChain, Transformers, LLMs, Deep Learning
+• Data & Big Data: Pandas, NumPy, Apache Spark, Airflow, PostgreSQL, Pinecone, Redis
+• Cloud & MLOps: AWS, Docker, Kubernetes, MLflow, Git, CI/CD, Linux
+
+EDUCATION
+Master of Science in Data Science | Boston University (2018 - 2020)
+Bachelor of Technology in Information Technology | NIT Trichy (2014 - 2018)
+
+PUBLICATIONS & AWARDS
+• Published paper on 'Efficient Attention Mechanisms in NLP' at IEEE Conference (2021)
+• Winner of Boston University AI Hackathon (1st Place, 2020)
